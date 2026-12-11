@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "rates": [
+    {
+      "provider": "PEA",
+      "validFrom": "2026-05",
+      "validThrough": "2026-08",
+      "rate": 0.1623
+    },
+    {
+      "provider": "PEA",
+      "validFrom": "2026-09",
+      "validThrough": "2026-12",
+      "rate": 0.1623
+    },
+    {
+      "provider": "MEA",
+      "validFrom": "2026-01",
+      "validThrough": "2026-04",
+      "rate": 0.0972
+    },
+    {
+      "provider": "MEA",
+      "validFrom": "2026-05",
+      "validThrough": "2026-08",
+      "rate": 0.1623
+    },
+    {
+      "provider": "MEA",
+      "validFrom": "2026-09",
+      "validThrough": "2026-12",
+      "rate": 0.1623
+    }
+  ]
+}
