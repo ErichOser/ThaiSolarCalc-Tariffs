@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "provider": "MEA",
+  "tariffs": [
+    {
+      "tariff": "1.1",
+      "validFrom": "2026-01-01",
+      "validThrough": "2026-08-31",
+      "serviceCharge": 8.19,
+      "tiers": [
+        { "capacity": 15, "rate": 2.3488 },
+        { "capacity": 10, "rate": 2.9882 },
+        { "capacity": 10, "rate": 3.2405 },
+        { "capacity": 65, "rate": 3.6237 },
+        { "capacity": 50, "rate": 3.7171 },
+        { "capacity": 250, "rate": 4.2218 }
+      ],
+      "finalRate": 4.4217
+    },
+    {
+      "tariff": "1.2",
+      "validFrom": "2026-01-01",
+      "validThrough": "2026-08-31",
+      "serviceCharge": 24.62,
+      "tiers": [
+        { "capacity": 150, "rate": 3.2484 },
+        { "capacity": 250, "rate": 4.2218 }
+      ],
+      "finalRate": 4.4217
+    },
+    {
+      "tariff": "1.1",
+      "validFrom": "2026-09-01",
+      "validThrough": null,
+      "serviceCharge": 8.19,
+      "tiers": [
+        { "capacity": 15, "rate": 2.3488 },
+        { "capacity": 10, "rate": 2.9882 },
+        { "capacity": 175, "rate": 3.0000 },
+        { "capacity": 200, "rate": 4.1584 }
+      ],
+      "finalRate": 4.3583
+    },
+    {
+      "tariff": "1.2",
+      "validFrom": "2026-09-01",
+      "validThrough": null,
+      "serviceCharge": 24.62,
+      "tiers": [
+        { "capacity": 200, "rate": 3.0000 },
+        { "capacity": 200, "rate": 4.1584 }
+      ],
+      "finalRate": 4.3583
+    }
+  ]
+}
