@@ -1,0 +1,88 @@
+name: Monitor official electricity tariffs
+
+on:
+  schedule:
+    # Daily at 08:00 Thailand time (01:00 UTC)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tariff-source-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-official-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check official source pages
+        id: monitor
+        run: python scripts/check_official_sources.py
+
+      - name: Create or update review issue
+        if: steps.monitor.outputs.changed != '' && steps.monitor.outputs.changed != '[]'
+        uses: actions/github-script@v7
+        env:
+          CHANGED_SOURCES: \${{ steps.monitor.outputs.changed }}
+        with:
+          script: |
+            const changes = JSON.parse(process.env.CHANGED_SOURCES);
+            const title = "Official tariff source changed – review required";
+            const lines = changes.map(item => "- **" + item.name + "**: " + item.url).join("\n");
+            const body = [
+              "GitHub detected a change in one or more official PEA/MEA information pages.",
+              "",
+              "This is a review alert only. The workflow does not extract, approve, or publish tariff values.",
+              "Please verify the official announcement, effective billing period, Ft value, tariff tiers, and service charges before editing the JSON files.",
+              "",
+              "Changed sources:",
+              lines,
+              "",
+              "After verification, update FtRates.json and/or MEATariffs.json while preserving all historical periods."
+            ].join("\n");
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open"
+            });
+            const existing = issues.find(issue => issue.title === title);
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+            }
+
+      - name: Save updated monitoring baseline
+        run: |
+          if git diff --quiet -- monitor-state.json; then
+            echo "Monitoring baseline unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add monitor-state.json
+          git commit -m "Update official tariff source monitoring baseline"
+          git push
