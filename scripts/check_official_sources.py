@@ -45,7 +45,7 @@ class VisibleText(html.parser.HTMLParser):
 
     def handle_data(self, data):
         if not self.skip:
-            value = re.sub(r"\\s+", " ", data).strip()
+            value = re.sub(r"\s+", " ", data).strip()
             if value:
                 self.parts.append(value)
 
@@ -65,7 +65,7 @@ def fingerprint(url):
     parser.feed(decoded)
     relevant = [part for part in parser.parts
                 if any(word in part.lower() for word in KEYWORDS)]
-    normalized = re.sub(r"\\s+", " ", " ".join(relevant)).strip().lower()
+    normalized = re.sub(r"\s+", " ", " ".join(relevant)).strip().lower()
     if len(normalized) < 80:
         raise RuntimeError("page did not contain enough recognizable tariff text")
     digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
@@ -107,7 +107,7 @@ def main():
         return 1
 
     STATE_FILE.write_text(
-        json.dumps(new, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(new, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
 
@@ -117,9 +117,9 @@ def main():
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as handle:
-            handle.write("changed<<EOF\\n")
+            handle.write("changed<<EOF\n")
             handle.write(json.dumps(changes, ensure_ascii=False))
-            handle.write("\\nEOF\\n")
+            handle.write("\nEOF\n")
 
     if changes:
         print(f"Detected {len(changes)} source change(s) requiring human review.")
